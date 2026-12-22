@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoClip Astra</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v18M20 3v18M4 8h16M4 16h16" /><path class="cut" d="M9 3l6 18"/></svg>
+    <span>AutoClip <b>Astra</b></span>
+  </div>
+  <div class="bar-right">
+    <span id="modeBadge" class="badge">checking...</span>
+    <button id="openSettings" class="ghost">Settings</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="panel">
+    <h2>1. Source</h2>
+    <label id="drop" class="drop" tabindex="0">
+      <input id="file" type="file" accept="video/*" hidden>
+      <span class="drop-title">Drop a long video here</span>
+      <span class="drop-sub">or click to choose. Gameplay, podcast, stream, vlog.</span>
+    </label>
+    <details class="path-alt">
+      <summary>Use a file already on this computer</summary>
+      <div class="row"><input id="pathInput" type="text" placeholder="D:\videos\stream.mp4"><button id="usePath" class="ghost">Use</button></div>
+    </details>
+    <div id="sourceInfo" class="source-info" hidden></div>
+
+    <h2>2. Clips</h2>
+    <div class="grid2">
+      <label>How many<input id="clips" type="number" min="1" max="20" value="5"></label>
+      <label>Length (s)<input id="length" type="text" value="30-60"></label>
+    </div>
+    <div class="field">
+      <span class="lbl">Style</span>
+      <div class="seg" id="style">
+        <button data-v="gaming" class="on">Gaming</button><button data-v="podcast">Podcast</button><button data-v="vlog">Vlog</button>
+      </div>
+    </div>
+    <div class="field">
+      <span class="lbl">Picker</span>
+      <div class="seg" id="mode">
+        <button data-v="auto" class="on">Auto</button><button data-v="astra">Astra</button><button data-v="offline">Offline</button>
+      </div>
+      <p class="hint" id="modeHint"></p>
+    </div>
+    <label class="check"><input id="captions" type="checkbox" checked> Burn word-timed captions</label>
+    <label class="check"><input id="hook" type="checkbox"> Show hook title for the first 3 s</label>
+    <label>Punch-in zoom <output id="zoomOut">1.00x</output><input id="zoom" type="range" min="1" max="2" step="0.05" value="1"></label>
+
+    <details class="adv">
+      <summary>Astra options</summary>
+      <label>What Astra watches
+        <select id="strategy">
+          <option value="auto">Auto (whole video up to 20 min, else pre-picked parts)</option>
+          <option value="full">Whole video</option>
+          <option value="focus">Only the parts the local pass flagged (cheapest)</option>
+        </select>
+      </label>
+      <label>Reasoning effort
+        <select id="effort"><option>low</option><option selected>medium</option><option>high</option><option>xhigh</option></select>
+      </label>
+    </details>
+
+    <button id="run" class="primary" disabled>Find the moments</button>
+  </section>
+
+  <section class="work">
+    <div id="status" class="status" hidden>
+      <div class="status-line"><span id="statusMsg">Working</span><span id="statusPct" class="mono">0%</span></div>
+      <div class="track"><div id="statusBar"></div></div>
+    </div>
+
+    <div id="empty" class="empty">
+      <h1>Long video in. Clips you can post out.</h1>
+      <p>AutoClip Astra listens for the spikes, watches for the action, and cuts vertical 9:16 clips with captions,
+        a hook title and a reason for every pick. With an OpenAI key, GPT-6.3 Astra watches and listens to the
+        footage itself. Without one, the local signal pass does the picking for free.</p>
+      <ol class="steps">
+        <li><b>Drop</b> a video on the left.</li>
+        <li><b>Pick</b> how many clips and how long.</li>
+        <li><b>Post</b> the ones you like. Everything stays on this computer.</li>
+      </ol>
+    </div>
+
+    <div id="results" hidden>
+      <div class="res-head">
+        <div>
+          <h1 id="resTitle"></h1>
+          <p id="resMeta" class="meta"></p>
+        </div>
+        <a id="reportLink" class="ghost btn" target="_blank">Open report</a>
+      </div>
+      <figure class="timeline">
+        <canvas id="timeline" height="120"></canvas>
+        <figcaption>Interest over time (audio spikes, impacts, laughter, motion, speech). Numbered bands are the clips.</figcaption>
+      </figure>
+      <div id="grid" class="clips"></div>
+    </div>
+
+    <div id="recentWrap" class="recent" hidden>
+      <h2>Earlier runs</h2>
+      <ul id="recent"></ul>
+    </div>
+  </section>
+</main>
+
+<dialog id="settings">
+  <form method="dialog" class="dlg">
+    <h2>OpenAI key</h2>
+    <p>Optional. With a key, GPT-6.3 Astra watches and listens to your video to pick moments. The key is saved only in
+      <code>~/.autoclip-astra/settings.json</code> on this computer and sent only to OpenAI. <span id="keyState"></span></p>
+    <input id="keyInput" type="password" autocomplete="off" placeholder="sk-...">
+    <div class="dlg-actions">
+      <button id="removeKey" class="ghost" value="remove">Remove key</button>
+      <span class="spacer"></span>
+      <button value="cancel" class="ghost">Close</button>
+      <button id="saveKey" value="save" class="primary">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="confirm">
+  <form method="dialog" class="dlg">
+    <h2>Send to GPT-6.3 Astra?</h2>
+    <p id="estText"></p>
+    <table class="est mono"><tbody id="estTable"></tbody></table>
+    <p class="hint">Astra decides how closely to look, so the real bill can land anywhere in the range. Nothing has been uploaded yet.</p>
+    <div class="dlg-actions">
+      <button value="offline" class="ghost">Use free offline mode instead</button>
+      <span class="spacer"></span>
+      <button value="cancel" class="ghost">Cancel</button>
+      <button value="go" class="primary">Run with Astra</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

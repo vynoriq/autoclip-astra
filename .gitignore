@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+
+# Output (never commit videos or runs)
+demo_output/
+autoclip_output/
+*.mp4
+*.mov
+*.mkv
+*.webm
+
+# Local settings / keys
+.env
+settings.json
+.autoclip-astra/

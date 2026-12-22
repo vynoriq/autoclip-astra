@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "autoclip-astra"
+version = "0.1.0"
+description = "Turn long videos into ready-to-post 9:16 clips. GPT-6.3 Astra watches and listens to pick the moments; a free offline mode works with no key."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Vynoriq", email = "support@vynoriq.com" }]
+keywords = ["gpt-6.3-astra", "openai", "video-ai", "auto-clipper", "shorts", "reels", "tiktok", "opusclip-alternative", "ffmpeg", "highlights"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Video",
+  "Environment :: Console",
+  "Environment :: Web Environment",
+]
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+astra = ["openai>=2.0"]
+whisper = ["faster-whisper>=1.0"]
+all = ["openai>=2.0", "faster-whisper>=1.0"]
+dev = ["pytest>=8", "openai>=2.0"]
+
+[project.scripts]
+autoclip = "autoclip_astra.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/vynoriq/autoclip-astra"
+Issues = "https://github.com/vynoriq/autoclip-astra/issues"
+
+[tool.setuptools]
+packages = ["autoclip_astra"]
+
+[tool.setuptools.package-data]
+autoclip_astra = ["web/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
