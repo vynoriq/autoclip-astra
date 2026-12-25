@@ -2,6 +2,13 @@
 
 > 🌐 **More free tools and Windows software at [vynoriq.com](https://vynoriq.com)**: [Free tools](https://vynoriq.com/tools/) · [Toolbox](https://vynoriq.com/tools/all/) · [Software](https://vynoriq.com/software/)
 
+## In short
+
+- **What it does:** Turns long videos and streams into short vertical clips with smart 9:16 crop, captions and titles. It uses a video-understanding AI model, or a free offline mode.
+- **Why use it:** Find the clips worth posting in minutes instead of hours, without a paid clipping service or uploading your footage.
+- **Price:** Free. More free tools and software at [vynoriq.com](https://vynoriq.com).
+
+
 **Drop in a 2-hour stream. Get back the 5 clips worth posting: already vertical, captioned, titled, and explained.**
 
 AutoClip Astra is an open-source auto-clipper built on **GPT-6.3 Astra**, OpenAI's model that reads video and audio directly. It doesn't skim a transcript. It **watches the footage and listens to the audio**: the crash, the scream, the laugh, the silence before the punchline. Then it cuts ready-to-post 9:16 clips with ffmpeg.
