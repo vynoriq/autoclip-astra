@@ -1,5 +1,7 @@
 # AutoClip Astra
 
+> 🌐 **More free tools and Windows software at [vynoriq.com](https://vynoriq.com)**: [Free tools](https://vynoriq.com/tools/) · [Toolbox](https://vynoriq.com/tools/all/) · [Software](https://vynoriq.com/software/)
+
 **Drop in a 2-hour stream. Get back the 5 clips worth posting: already vertical, captioned, titled, and explained.**
 
 AutoClip Astra is an open-source auto-clipper built on **GPT-6.3 Astra**, OpenAI's model that reads video and audio directly. It doesn't skim a transcript. It **watches the footage and listens to the audio**: the crash, the scream, the laugh, the silence before the punchline. Then it cuts ready-to-post 9:16 clips with ffmpeg.
@@ -184,3 +186,11 @@ The tests generate a synthetic video with ffmpeg (a still box, then a box racing
 MIT, (c) 2026 Vynoriq. Questions: support@vynoriq.com
 
 GPT-6.3 Astra and OpenAI are trademarks of OpenAI. This project is independent and not affiliated with OpenAI.
+
+## More from Vynoriq
+
+🌐 **Visit [vynoriq.com](https://vynoriq.com)** for more free tools and software, all free to start and with no sign-up:
+
+- **[Free browser tools](https://vynoriq.com/tools/)**: PDF, images, video, Urdu, construction calculators. Everything runs in your browser and nothing is uploaded.
+- **[Toolbox](https://vynoriq.com/tools/all/)**: hundreds of small tools in one place.
+- **[Windows software](https://vynoriq.com/software/)**: Planner Pro, Commercial, DocControl, ShowMe, Dub, Enhance and more.
